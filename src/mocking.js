@@ -25,6 +25,16 @@ export async function renderPage() {
   return '<div>content</div>';
 }
 
+/* order: {
+totalAmount: 56,
+}
+
+credirCard: {
+creditCardNumber: 123456789,
+}
+
+ */
+
 // Exercise
 export async function submitOrder(order, creditCard) {
   const paymentResult = await charge(creditCard, order.totalAmount);
@@ -57,7 +67,7 @@ export function isOnline() {
   const [open, close] = availableHours;
   const currentHour = new Date().getHours();
 
-  return currentHour >= open && currentHour <= close;
+  return currentHour >= open && currentHour < close;
 }
 
 // Exercise
